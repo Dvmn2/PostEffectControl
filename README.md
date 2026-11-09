@@ -20,7 +20,7 @@ Package `net.dvmn2.posteffectcontrol.client` (source set `client`; `src/main` ho
 |---|---|
 | `PostEffectControlClient` | entry point: registers payloads, receivers, events and the command; holds `MOD_ID` |
 | `PostEffectControlConfig` | player settings (`config/posteffectcontrol.json`); the server cannot override them |
-| `command.PostEffectControlCommand` | `/posteffectcontrol` (alias `/pec`): status, off, on, max, noflash, packeffects |
+| `command.PostEffectControlCommand` | `/pe`: status, off, on, max, noflash, packeffects |
 | `mixin.GameRendererMixin` | two render points: after the world (before the HUD) and after the GUI (over-HUD effects) |
 | `mixin.ShaderLoaderMixin` | calls `EffectRenderer.onShadersReloaded()` after every shader reload |
 | `mixin.PostEffectProcessorAccessor`, `PostEffectPassAccessor` | access to the passes and uniform buffers of a vanilla post effect |
@@ -82,7 +82,7 @@ Shader contract: one uniform block `EffectParams` in std140 layout, four `vec4`:
 - `EffectRenderer.render` catches errors, logs once and switches drawing off until the game restarts instead of failing every frame.
 - A layer removed by the server fades out smoothly instead of disappearing; the drawing order is by priority with a stable sort.
 - Effect ids from the server are accepted only if they match a strict pattern (built-in) or exist in the player's resources (pack effects), because they go into `Identifier`s and shader paths.
-- The command root is the same as the server plugin's `/posteffectcontrol`; Fabric forwards subcommands unknown to the client to the server. `/pec` is a client-only alias.
+- The command root is `/pe` and has no aliases. The server plugin uses a different root, `/posteffect`, so a client command never shadows or forwards a server one.
 
 ## License
 All rights reserved.

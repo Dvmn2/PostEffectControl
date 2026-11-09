@@ -6,7 +6,6 @@ import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
-import com.mojang.brigadier.tree.LiteralCommandNode;
 import net.dvmn2.posteffectcontrol.client.PostEffectControlConfig;
 import net.dvmn2.posteffectcontrol.client.state.ActiveEffects;
 import net.dvmn2.posteffectcontrol.client.sync.SyncManager;
@@ -15,16 +14,15 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.text.Text;
 
 /**
- * Client command {@code /posteffectcontrol} (alias {@code /pec}): the player's emergency switch and settings.
+ * Client command {@code /pe}: the player's emergency switch and settings.
  * <pre>
- * /posteffectcontrol status            show the current settings
- * /posteffectcontrol off               hide all effects immediately
- * /posteffectcontrol on                show effects again
- * /posteffectcontrol max &lt;0..1&gt;       ceiling for the intensity of any effect
- * /posteffectcontrol noflash &lt;bool&gt;   hide effects marked as flashing
- * /posteffectcontrol packeffects &lt;bool&gt;  allow effects from your resource packs (reported to the server)
+ * /pe status            show the current settings
+ * /pe off               hide all effects immediately
+ * /pe on                show effects again
+ * /pe max &lt;0..1&gt;       ceiling for the intensity of any effect
+ * /pe noflash &lt;bool&gt;   hide effects marked as flashing
+ * /pe packeffects &lt;bool&gt;  allow effects from your resource packs (reported to the server)
  * </pre>
- * Subcommands unknown to the client (the server plugin's) are forwarded to the server by Fabric.
  */
 public final class PostEffectControlCommand {
 
@@ -37,15 +35,14 @@ public final class PostEffectControlCommand {
     }
 
     /**
-     * Registers the command and its {@code /pec} alias.
+     * Registers the command.
      */
     public void register(CommandDispatcher<FabricClientCommandSource> dispatcher) {
-        LiteralCommandNode<FabricClientCommandSource> node = dispatcher.register(build());
-        dispatcher.register(ClientCommandManager.literal("pec").executes(this::status).redirect(node));
+        dispatcher.register(build());
     }
 
     private LiteralArgumentBuilder<FabricClientCommandSource> build() {
-        return ClientCommandManager.literal("posteffectcontrol")
+        return ClientCommandManager.literal("pe")
                 .executes(this::status)
                 .then(ClientCommandManager.literal("status").executes(this::status))
                 .then(ClientCommandManager.literal("off").executes(ctx -> setEnabled(ctx, false)))
