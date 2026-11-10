@@ -43,9 +43,9 @@ public final class PostEffectControlConfig {
 
     /**
      * Whether the server may use effects from the player's resource packs: their list (names and parameters)
-     * is reported to the server and they are drawn. Off until the player allows it.
+     * is reported to the server and they are drawn. On by default; the player can turn it off.
      */
-    public boolean allowPackEffects = false;
+    public boolean allowPackEffects = true;
 
     /**
      * Returns the config, loading it from disk on first use.
