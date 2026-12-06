@@ -143,7 +143,16 @@ public final class ActiveEffects {
         fx.pipeline = pipeline;
         fx.custom = custom;
         fx.priority = layer.priority();
+        fill(fx, layer, meta, now);
+        return fx;
+    }
 
+    /**
+     * Copies the values of a layer into the instance; for a pack effect the defaults come from its description.
+     */
+    private static void fill(EffectInstance fx, SyncPayload.Layer layer, @Nullable PackEffects.Meta meta,
+                             long now) {
+        String effect = layer.effect();
         float intensity = clamp01(layer.intensity());
         if (meta != null) {
             intensity = clamp01(intensity * meta.defaultIntensity());
@@ -165,7 +174,6 @@ public final class ActiveEffects {
         long remaining = Math.max(0L, Math.min(layer.remainingMs(), MAX_REMAINING_MS));
         fx.endNanos = layer.infinite() ? EffectInstance.NEVER : now + remaining * NANOS_PER_MILLI;
         fx.removedNanos = 0L;
-        return fx;
     }
 
     private static float clamp01(float value) {

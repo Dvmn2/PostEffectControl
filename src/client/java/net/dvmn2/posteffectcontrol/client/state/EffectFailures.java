@@ -1,5 +1,6 @@
 package net.dvmn2.posteffectcontrol.client.state;
 
+import net.dvmn2.posteffectcontrol.client.PostEffectControlClient;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -12,7 +13,7 @@ import java.util.Map;
  */
 public final class EffectFailures {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger("posteffectcontrol");
+    private static final Logger LOGGER = LoggerFactory.getLogger(PostEffectControlClient.MOD_ID);
     private static final Map<String, String> FAILURES = new LinkedHashMap<>();
 
     private EffectFailures() {

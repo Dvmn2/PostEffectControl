@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import net.dvmn2.posteffectcontrol.client.PostEffectControlClient;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.resource.Resource;
 import net.minecraft.util.Identifier;
@@ -24,7 +25,7 @@ import java.util.Optional;
  */
 public final class PassReader {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger("posteffectcontrol");
+    private static final Logger LOGGER = LoggerFactory.getLogger(PostEffectControlClient.MOD_ID);
 
     private PassReader() {
     }

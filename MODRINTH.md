@@ -68,7 +68,7 @@ None.
 | A flashing effect is missing | `noflash` is on: turn it off with `/pe noflash false` if you want to see it |
 | Effects from my resource packs do not work | Check that `/pe packeffects` is not set to `false` (use `/pe packeffects true`) and that the pack is enabled |
 | An effect looks wrong with shader mods | Switch effects off with `/pe off` and tell the server administrator |
-| Mod and server do not work together | Use mod and plugin versions with the same major version (2.x) |
+| Mod and server do not work together | Plugin 3.x needs mod 2.x (protocol 4); install matching versions |
 
 ## License
 All rights reserved.
@@ -110,4 +110,4 @@ Minecraft 1.21.11, Fabric Loader, Fabric API. Сам по себе мод нич
 - Эффектов не видно: `/pe status`; при необходимости `/pe on`; если ограничение силы равно 0, поднимите его `/pe max 1`.
 - Не видно мигающий эффект: включён `noflash`, выключите его командой `/pe noflash false`.
 - Эффекты из ресурспаков не работают: проверьте, что не выставлено `/pe packeffects false` (включить: `/pe packeffects true`), и что пак включён.
-- Используйте версии мода и плагина с одинаковой старшей версией (2.x).
+- Плагин 3.x работает с модом 2.x (протокол 4): ставьте подходящие версии.

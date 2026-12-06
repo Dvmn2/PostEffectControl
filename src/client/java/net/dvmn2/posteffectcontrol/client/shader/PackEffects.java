@@ -3,6 +3,7 @@ package net.dvmn2.posteffectcontrol.client.shader;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import net.dvmn2.posteffectcontrol.client.PostEffectControlClient;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.resource.Resource;
 import net.minecraft.resource.ResourceManager;
@@ -54,7 +55,7 @@ public final class PackEffects {
     public static final int MAX_ID_LENGTH = 80;
     public static final int MAX_PARAMS = 8;
 
-    private static final Logger LOGGER = LoggerFactory.getLogger("posteffectcontrol");
+    private static final Logger LOGGER = LoggerFactory.getLogger(PostEffectControlClient.MOD_ID);
     private static final Pattern PARAM_NAME = Pattern.compile("[a-z0-9_]{1,24}");
     private static final int MAX_DISPLAY_NAME_CHARS = 48;
     private static final int RGB_MASK = 0xFFFFFF;

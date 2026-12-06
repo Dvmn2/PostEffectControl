@@ -56,7 +56,7 @@ None.
 
 Compatibility rules:
 - The first field of every packet is a VarInt protocol version; `PostEffectControlProtocol.PROTOCOL` must equal the plugin's `SyncManager.PROTOCOL` and is increased on every format change.
-- A packet with another protocol is ignored silently. Mod 2.x works only with plugin 2.x.
+- A packet with another protocol is ignored silently. Compatibility is decided by the protocol version: mod 2.x works with plugin 3.x (protocol 4).
 - A packet that fails to decode becomes a packet with `INVALID_PROTOCOL` (the rest of the buffer is skipped), so a malformed message never disconnects the player.
 - Registering the `pe_sync` receiver makes the server see the mod as installed.
 

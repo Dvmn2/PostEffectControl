@@ -27,7 +27,7 @@ import java.util.Map;
  */
 final class EffectValidator {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger("posteffectcontrol");
+    private static final Logger LOGGER = LoggerFactory.getLogger(PostEffectControlClient.MOD_ID);
     private static final Identifier QUAD = Identifier.of(PostEffectControlClient.MOD_ID, "post/quad");
     private static final Identifier BLIT = Identifier.of(PostEffectControlClient.MOD_ID, "post/blit");
     private static final String SAMPLER_INFO = "SamplerInfo";

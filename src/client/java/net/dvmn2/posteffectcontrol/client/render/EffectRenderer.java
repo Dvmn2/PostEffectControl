@@ -1,5 +1,6 @@
 package net.dvmn2.posteffectcontrol.client.render;
 
+import net.dvmn2.posteffectcontrol.client.PostEffectControlClient;
 import net.dvmn2.posteffectcontrol.client.PostEffectControlConfig;
 import net.dvmn2.posteffectcontrol.client.shader.PackEffects;
 import net.dvmn2.posteffectcontrol.client.state.ActiveEffects;
@@ -24,7 +25,7 @@ import java.util.Set;
  */
 public final class EffectRenderer {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger("posteffectcontrol");
+    private static final Logger LOGGER = LoggerFactory.getLogger(PostEffectControlClient.MOD_ID);
     private static final int POOL_LIFESPAN = 3;
     private static final float MIN_VISIBLE_INTENSITY = 0.002f;
 

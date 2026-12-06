@@ -20,7 +20,7 @@ import java.nio.file.Path;
  */
 public final class PostEffectControlConfig {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger("posteffectcontrol");
+    private static final Logger LOGGER = LoggerFactory.getLogger(PostEffectControlClient.MOD_ID);
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final String FILE_NAME = "posteffectcontrol.json";
 
