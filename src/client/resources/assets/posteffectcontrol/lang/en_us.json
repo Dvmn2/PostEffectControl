@@ -6,7 +6,7 @@
   "posteffectcontrol.noflash.off": "PostEffectControl: flashing effects are allowed.",
   "posteffectcontrol.packeffects.on": "PostEffectControl: the server may use effects from your resource packs. Their names and parameters are sent to the server.",
   "posteffectcontrol.packeffects.off": "PostEffectControl: effects from your resource packs are not used and not reported to the server.",
-  "posteffectcontrol.status": "PostEffectControl: effects %s, max intensity %s, hide flashing %s, effects from resource packs %s, active layers %s.",
+  "posteffectcontrol.status": "PostEffectControl: effects %s, max intensity %s, hide flashing %s, effects from resource packs %s, active layers %s, local layers %s.",
   "posteffectcontrol.state.enabled": "enabled",
   "posteffectcontrol.state.disabled": "disabled",
   "posteffectcontrol.yes": "yes",

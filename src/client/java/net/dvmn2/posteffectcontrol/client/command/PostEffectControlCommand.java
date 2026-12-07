@@ -103,7 +103,8 @@ public final class PostEffectControlCommand {
                 String.valueOf(config.maxIntensity),
                 yesNo(config.reduceFlashing),
                 yesNo(config.allowPackEffects),
-                String.valueOf(ActiveEffects.getAssignedCount())));
+                String.valueOf(ActiveEffects.getAssignedCount()),
+                String.valueOf(ActiveEffects.getLocalCount())));
         return Command.SINGLE_SUCCESS;
     }
 

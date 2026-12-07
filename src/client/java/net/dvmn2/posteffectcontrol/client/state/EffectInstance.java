@@ -22,6 +22,7 @@ public final class EffectInstance {
     String effectId = "";
     Identifier pipeline = Identifier.of("minecraft", "none");
     boolean custom;
+    boolean local;
     int priority;
     float intensity;
     int color;
@@ -58,6 +59,17 @@ public final class EffectInstance {
 
     public boolean isCustom() {
         return custom;
+    }
+
+    /**
+     * Whether the layer was added through the client API (and not by the server).
+     */
+    public boolean isLocal() {
+        return local;
+    }
+
+    public int getPriority() {
+        return priority;
     }
 
     public float getIntensity() {

@@ -1,6 +1,7 @@
 package net.dvmn2.posteffectcontrol.client.sync;
 
 import net.dvmn2.posteffectcontrol.client.PostEffectControlConfig;
+import net.dvmn2.posteffectcontrol.client.api.PostEffectClientEvents;
 import net.dvmn2.posteffectcontrol.client.network.CapsPayload;
 import net.dvmn2.posteffectcontrol.client.network.PostEffectControlProtocol;
 import net.dvmn2.posteffectcontrol.client.network.StatusPayload;
@@ -48,7 +49,7 @@ public final class SyncManager {
     }
 
     /**
-     * Called after leaving a server: forgets everything about the connection.
+     * Called after leaving a server: forgets everything about the connection, local layers included.
      */
     public void onDisconnect(MinecraftClient client) {
         ActiveEffects.clear();
@@ -56,6 +57,7 @@ public final class SyncManager {
         lastStatusSignature = "";
         lastCapsSignature = "";
         capsDirty = true;
+        PostEffectClientEvents.LAYERS_CHANGED.invoker().onLayersChanged();
     }
 
     /**
@@ -66,6 +68,7 @@ public final class SyncManager {
             return;
         }
         ActiveEffects.apply(client, payload);
+        PostEffectClientEvents.LAYERS_CHANGED.invoker().onLayersChanged();
         refreshStatus(client, true);
     }
 

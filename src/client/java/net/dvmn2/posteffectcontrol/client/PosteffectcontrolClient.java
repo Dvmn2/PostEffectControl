@@ -1,5 +1,6 @@
 package net.dvmn2.posteffectcontrol.client;
 
+import net.dvmn2.posteffectcontrol.client.api.PostEffectClientApi;
 import net.dvmn2.posteffectcontrol.client.command.PostEffectControlCommand;
 import net.dvmn2.posteffectcontrol.client.network.CapsPayload;
 import net.dvmn2.posteffectcontrol.client.network.StatusPayload;
@@ -18,6 +19,15 @@ import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 public final class PostEffectControlClient implements ClientModInitializer {
 
     public static final String MOD_ID = "posteffectcontrol";
+
+    private static final PostEffectClientApi API = new PostEffectClientApiImpl();
+
+    /**
+     * Returns the API for other client mods; all of its methods must be called from the client thread.
+     */
+    public static PostEffectClientApi getApi() {
+        return API;
+    }
 
     @Override
     public void onInitializeClient() {
